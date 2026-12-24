@@ -1,0 +1,600 @@
+2026-12-23  Morten Welinder <terra@gnome.org>
+
+	* Release 1.12.63
+
+2026-12-10  Morten Welinder <terra@gnome.org>
+
+	* src/wbc-gtk-actions.c (toggle_font_attr): While editing, decide
+	what a font action should do from the attributes at the cursor or
+	at the first selected character, not from the toolbar toggle
+	state, which is updated on a delay and is not reset between
+	cells.  Make superscript and subscript clear each other.
+	* src/wbc-gtk-edit.c (style_at_entry_pos): New; split out of
+	cb_entry_cursor_pos.  (wbcg_edit_get_cursor_attr): New; report
+	the font attributes that apply at the cursor.  (cb_entry_cursor_pos):
+	Use style_at_entry_pos.
+	* src/wbc-gtk-impl.h (wbcg_edit_get_cursor_attr): Declare.
+	* test/gui/rich-text.script: New test of editing strings with
+	parts that are bold, italic, underlined, struck through, or
+	scripts; the saved file pins the markup.
+	* test/Makefile.am (GUI_TEST_FILES): Add it.
+	* test/t4000-gui-scripts.pl (--insanity): New option that skips
+	the sanity checks of the harness itself.
+	* test/GnumericTest.pm (start_virtual_display): Take an optional
+	backend name and, when given, try only that backend.
+	* test/t4000-gui-scripts.pl (--backend=xvfb|xephyr): New option
+	that forces the virtual display backend.
+	* test/Makefile.am (AM_CPPFLAGS, LDADD, AM_LDFLAGS): Hoist the
+	settings the check programs share out of their per-program
+	variables.
+
+2026-12-09  Morten Welinder <terra@gnome.org>
+
+	* src/gui-debug.c (gt_object_handle_index, gt_object_handle_target):
+	New object-handle target for the resize handles of a selected object.
+	* src/gnm-pane.c (gnm_pane_reposition_cursors): Do not reset the
+	coordinates of selected objects while a drag is in progress; that
+	discards the drag's motion and can commit a new object at the wrong
+	size.
+	* src/dialogs/dialog-so-styled.c: Name the help, cancel, and ok
+	buttons the way the .ui dialogs do so that tests can find them.
+	* test/gui/objects.script: Test selecting an object by clicking,
+	moving it with the arrow keys, resizing it from the south-east
+	drag handle, opening the properties page of each object type from
+	the context menu, and widening a shape's outline through its page
+	after opening it with a double click.
+
+2026-12-04  Morten Welinder <terra@gnome.org>
+
+	* test/gui/basic-editing.script: The scientific text does not fit
+	the default column on all metrics; check the entered text only.
+	* src/gui-debug.c (gt_named_widget, gt_collect_named_widget): Look
+	for widget targets in the open dialog or the main window, and match
+	the widget name as well as the GtkBuilder id so that UIManager
+	toolbars can be named.
+	* test/gui/toolbars.script: New test of the toolbar context menu
+	moving the standard toolbar between the zones, and of the
+	View->Toolbars entries toggling the toolbars.
+	* test/gui/objects.script: New test creating and deleting one of
+	each object type.
+	* test/gui/sorting.script: New test of the in-place sort toolbar
+	buttons and of the actions wrapping a selection in ARRAY(SORT()).
+	* src/gui-debug.c (gt_named_widget, gt_collect_named_widget): Look
+	for widget targets in any open dialog, match tooltips as well, and
+	support "->" paths into a widget.
+	* src/gui-debug.c (gt_key, gt_cmd_click): Send key events to the
+	clicked widget's window, with the widget focused.  (gt_tab_target):
+	Point at the tab label so that its context menu works.
+	* src/gui-debug.c (gt_treecell_target): New treecell target for a
+	cell in a named tree view.
+	* src/gui-debug.c (gt_axis_divider, gt_find_divider_in_panes,
+	gt_divider_target): New column-divider and row-divider targets.
+	* src/gui-debug.c: Clarify that "tab 2" selects the second sheet
+	rather than the second visible tab.
+	* test/gui/colrow-ops.script: Test resizing columns and rows by
+	dragging and by double-clicking the dividers; the sizes are undone
+	afterwards.
+	* src/gui-debug.c (gt_canvas_to_window): Mirror the x coordinate on
+	an RTL canvas, so cell and header targets land on the right item.
+	* src/dialogs/dialog-sheet-order.c: Name the two tab colour combos
+	and the sheet list.
+	* test/gui/sheets.script: New test of sheet management: insert,
+	append, duplicate, remove, rename, resize, reorder, tab colours,
+	hiding and locking a sheet, the Format->Sheet options, and cell and
+	header clicks in RTL mode.
+	* test/t4000-gui-scripts.pl: Check the unknown tree column error.
+	* test/Makefile.am (GUI_TEST_FILES): Add it.
+	* test/t4000-gui-scripts.pl: Update the widget sanity checks for the
+	dialog-or-main-window lookup; check that a hidden toolbar cannot be
+	clicked.
+	* src/gui-debug.c (gt_cmd_expect_comment): New ExpectComment
+	command; check the text of a cell's comment.
+	* src/dialogs/dialog-cell-comment.c: Name the comment text view so
+	tests can focus it, and let it take focus when the dialog opens.
+	* src/commands.c (cmd_set_comment_apply): Update the range-based
+	comment and link sensitivity too, so that Edit->Clear->Comments is
+	sensitive as soon as a comment has been added.
+	* test/gui/comments.script: New test inserting, editing, copying,
+	and clearing comments.
+	* test/gui/paste-special.script: New test of the Paste Special
+	dialog: the paste types, the cell and region operations, and the
+	options.
+	* test/gui/basic-editing.script: Test the remaining clear variants,
+	including the filtered ones and clearing comments.
+	* test/t4000-gui-scripts.pl: Check that ExpectComment fails on a
+	cell without a comment.
+	* test/Makefile.am (GUI_TEST_FILES): Add the two new scripts.
+	* src/gui-debug.c (gt_find_comment_in_panes, gt_comment_target): New
+	comment target for the comment indicator in the corner of a cell.
+	* test/gui/comments.script: Hover over, click, and double-click the
+	indicator; only the double-click edit can be checked.
+	* test/t4000-gui-scripts.pl: Check the no-comment error.
+	* src/gui-debug.c (gt_select_all_target): Rename the corner target
+	to select-all.
+	* test/gui/click-targets.script, test/gui/sheets.script: Use the
+	new name.
+	* src/gui-debug.c (gt_fill_handle_target): New fill-handle target
+	for the autofill drag handle at the corner of the selection.
+	* test/gui/autofill.script: New test dragging the handle: an
+	arithmetic series, repeats, Control to increment, months, weekdays,
+	quarters, numbered strings, formulae, filling up and right, and
+	double-clicking the handle.
+	* test/Makefile.am (GUI_TEST_FILES): Add it.
+	* src/gui-debug.c (gt_selection_border_target): New selection-border
+	target for dragging the frame of the selection.
+	* test/gui/basic-editing.script: Test dragging the frame to move a
+	range, to move formulae, and with Control to copy.
+	* src/gui-debug.c (gt_find_notebook_page, gt_page_target): New page
+	target for a notebook tab, e.g. page Alignment.
+	* src/gui-debug.c (gt_treecell_target): Use the row's background
+	area, wait for a newly shown tree view to be allocated, and scroll
+	a row that is out of view into it.
+	* test/gui/format-cells.script: New test of the Format Cells dialog:
+	the Number page (decimals, separator, a typed format code, the
+	currency, accounting, date, time, percentage, fraction, scientific,
+	text, and general categories, and the negative number list), the
+	Alignment, Font, Border, Background, and Protection pages, and
+	Cancel.
+	* test/Makefile.am (GUI_TEST_FILES): Add it.
+	* src/gui-debug.c (gt_cmd_expect_overflow): "ExpectOverflow !A1"
+	checks that a cell does not show hash marks.
+	* test/gui/colrow-ops.script: Check that the widened columns do not
+	overflow.
+	* test/t4000-gui-scripts.pl: Check the "!A1" failure.
+	* src/gui-debug.c (gt_cmd_expect_comment): "ExpectComment !A1"
+	checks that a cell has no comment.
+	* test/gui/comments.script, test/gui/basic-editing.script,
+	test/gui/paste-special.script: Use the "!A1" form.
+	* test/t4000-gui-scripts.pl: Check the comment "!A1" failure.
+	* src/wbc-gtk.c (wbc_gtk_create_edit_area): Name the edit line
+	entry so that tests can click it.
+	* test/gui/basic-editing.script: Test editing in the edit box, and
+	editing a cell by double-clicking it.
+	* test/gui/basic-editing.script: Test the font family, face, and
+	size on the Font page of the Format Cells dialog, using Sans, Serif,
+	and Monospace.  Needs goffice to name the font selector's family
+	and face pickers.
+	* test/gui/goto.script: New test of the goto box: jumping to cells,
+	ranges, and R1C1 references, defining names for the selection,
+	jumping to names, and using them in formulae.
+	* test/Makefile.am (GUI_TEST_FILES): Add it.
+	* src/gui-debug.c (gt_widget_name_matches): Prefer a widget's id or
+	name over a tooltip match, so that "Zoom" does not also match the
+	VZoom button.
+	* src/gui-debug.c (gt_do_action): Take a value for combo-text
+	actions, like "Action Zoom 50%".  Wait for a toolbar that has just
+	changed zones to be laid out before deciding whether to click a
+	button or activate the action.
+	* src/gui-debug.c (gt_widget_target): Give a widget that has just
+	become visible a chance to be mapped.
+	* test/gui/zoom.script: New test of zooming: the actions, the View
+	menu, the horizontal toolbar's entry (taking a plain number like
+	"125"), a value through the combo action, and the vertical toolbar
+	button; each of five sheets ends with a different zoom.
+	* test/Makefile.am (GUI_TEST_FILES): Add it.
+	* src/gui-debug.c (gt_cmd_pages): New Pages command that shows every
+	tab of the open dialog's notebook.
+	* src/gui-debug.c (gt_cmd_expect_no_dialog): New ExpectNoDialog
+	check.
+	* src/gui-debug.c (gt_key): Look up the key target again for the
+	release event, so that a key which destroys its widget does not
+	crash.
+	* test/gui/dialog-tool-stub.script: New smoke test that brings up
+	each Tools and Statistics dialog, shows every tab, and cancels it;
+	one of them is cancelled with Escape instead.
+	* test/Makefile.am (GUI_TEST_FILES): Add it.
+	* test/gui/hlink.script: New test of hyperlinks: internal, email,
+	external, and web links, custom tips, following an internal link,
+	editing and removing a link through the dialog, and clearing links
+	with the hyperlink and format clears.
+	* test/Makefile.am (GUI_TEST_FILES): Add it.
+	* test/t4000-gui-scripts.pl: Check that EditHyperlink is not
+	sensitive without a link.
+	* src/gui-debug.c (gt_cmd_action, gt_schedule_action): Add
+	"ActionAsync", which runs an action from an idle so that the
+	commands after it still run when the action opens a dialog with a
+	main loop of its own.
+	* src/gui-debug.c (gt_open_window, gt_cmd_cancel_dialog): Add
+	"CancelDialog", which closes the open window with a delete event.
+	* src/gui-debug.c (gt_cmd_save): Record the saved file in the
+	recent-file history, as a save from the user interface would, so
+	that the File->Full History dialog can be reached.
+	* test/gui/dialog-file-stub.script: New smoke test that brings up
+	each File dialog, shows every tab of its notebook, and cancels it.
+	* test/Makefile.am (GUI_TEST_FILES): Add it.
+	* test/gui/print-page-breaks.script: New test of the print area
+	and of manual column and row page breaks: setting, showing,
+	clearing, undoing the clear and replacing the area; setting,
+	toggling off, undoing, redoing and clearing breaks; and a second
+	sheet with its own area and break.
+	* test/Makefile.am (GUI_TEST_FILES): Add it.
+	* src/gui-debug.c (gt_fail, gt_fail_fatal, gt_cmd_expect_fail,
+	gt_do_action, gt_do_click, gt_resolve, gt_parse_options,
+	gt_*_target): Add "ExpectFail Start [TEXT]", "ExpectFail Verify"
+	and "ExpectFail Stop": a region in which a failing command is
+	reported and the script goes on with the next line.  The failure
+	paths return instead of jumping; gt_fail returns FALSE so a failing
+	test reads "return gt_fail (...)".  Verify gives up when no
+	matching failure happened, and so does ending a script inside a
+	region.
+	* test/gui/comments.script, test/gui/hlink.script,
+	test/gui/dialog-file-stub.script, test/gui/print-page-breaks.script,
+	test/gui/toolbars.script, test/gui/sheets.script: Use it for the
+	failures those scripts expect.
+	* src/gui-debug.c (gt_treecell_target): Count rows among the
+	visible rows, descending only into expanded children, so that a row
+	inside a group can be addressed.
+	* test/gui/edit-names.script: New test of the Define Names dialog
+	from Ctrl-F3: add a workbook and a sheet name, edit their names and
+	contents, switch scope, search, and delete a name.
+	* test/Makefile.am (GUI_TEST_FILES): Add it.
+	* test/gui/copy-paste-bold.script: Remove; basic-editing.script
+	covers the same keyboard copy/paste with relative references, style
+	carrying, and the format actions.
+	* test/Makefile.am (GUI_TEST_FILES): Remove it.
+	* src/dialogs/dialog-col-width.c
+	(dialog_col_width_button_sensitivity, dialog_col_width_load_value):
+	Always make OK and Apply sensitive when setting the width of a
+	selection; the default tracking was unreliable.
+	* src/dialogs/dialog-row-height.c
+	(dialog_row_height_button_sensitivity, dialog_row_height_load_value):
+	Ditto.
+	* test/gui/colrow-ops.script: Check that OK is sensitive before
+	anything is changed in the column width and row height dialogs.
+	* test/gui/basic-editing.script, test/gui/sheets.script: Put the
+	whole sheet back at the default row height or column width so that
+	the saved files do not depend on the metrics.
+	* src/gui-debug.c (gt_cmd_set_state): Add "SetState on|off WIDGET"
+	to set a toggle button or check menu item to a given state.
+	* test/gui/basic-editing.script, test/gui/sheets.script: Use it to
+	force the "Use Default" toggles.
+	* test/t4000-gui-scripts.pl: Check the bad SetState state error.
+	* test/gui/harness.script: New test of the script language's failure
+	paths, written with ExpectFail so that they do not end the run.
+	* test/Makefile.am (GUI_TEST_FILES): Add it.
+	* test/t4000-gui-scripts.pl: Keep only the checks that must end the
+	run; the rest moved to harness.script.
+	* src/sheet.c (sheet_dup_colrows): Copy the default column size and
+	row height in points rather than pixels, so that duplicating a sheet
+	does not round its default size through the display metrics.
+	* test/gui/goto.script: Focus the goto box with the
+	EditGotoCellIndicator action rather than clicking it and pressing
+	Ctrl+A, which depends on where the keyboard focus ends up.
+	* src/gui-debug.c (gt_collect_named_widget, gt_menu_find_item,
+	gt_resolve, gt_cmd_expect, gt_cmd_expect_comment,
+	gt_cmd_expect_selection, gt_cmd_expect_sheet, gt_cmd_menu_select):
+	Free temporaries on the failure paths, now that failures return
+	instead of ending the run.
+	* test/t4000-gui-scripts.pl: Allow 300 seconds per script under
+	valgrind; the print dialog needs the time there.
+	* test/GnumericTest.pm (test_valgrind): Use test/gui.supp as well as
+	test/common.supp, so that the X11 write reports are suppressed.
+	* test/t4000-gui-scripts.pl: Drop the moved failure checks; check
+	instead that Verify without a failure, Verify without a Start, and
+	an unstopped region all fail.
+
+2026-12-03  Morten Welinder <terra@gnome.org>
+
+	* test/t4000-gui-scripts.pl: New --valgrind option; run the test
+	programs under valgrind via test_valgrind.
+	* test/GnumericTest.pm (test_valgrind): Use absolute paths for
+	libtool and the suppression files, so that tests that change
+	directory work.
+	* src/gui-debug.c (gt_cmd_expect): Force a redraw and wait for it
+	before comparing, so the result is not a matter of redraw timing.
+	* src/gui-debug.c (gt_tab_target, gt_cmd_click): Wait for a tab to
+	appear and for the switched-to sheet to be drawn.
+	* test/gui/colrow-ops.script: Drop the sleeps around sheet tabs.
+	* src/gui-debug.c (gt_cmd_expect_overflow): New ExpectOverflow
+	command; check that a cell shows hash marks.
+	* test/gui/format-toolbar.script: Check the accounting cells for
+	hash marks.
+	* test/gui/typing.script: Check that a long string spills into the
+	empty cells to the right instead of showing hash marks.
+	* test/t4000-gui-scripts.pl: Check that ExpectOverflow fails for a
+	cell that fits.
+	* test/gui/basic-editing.script, test/gui/format-toolbar.script:
+	Use values whose rounding does not depend on long-double
+	arithmetic, and check accounting formats with ExpectEntry since
+	their rendering does not fit the default column width.
+	* test/test-rendered-value.c: Test large percentages, rounding, and
+	the thousands separator.
+	* src/gui-debug.c (gt_cmd_menu_select): New MenuSelect command;
+	it walks a "->"-separated path of menu items, each matched by an
+	unambiguous substring of its text (an exact match takes
+	precedence), and activates the final one.
+	* test/gui/basic-editing.script, test/gui/basic-editing.ref.gnumeric:
+	New test of basic editing: entry, copy/paste, cut/paste, clearing,
+	and undo/redo.
+	* test/gui/colrow-ops.script: Check the cell, column header, and
+	row header context menus and the menu bar, and that cell styles
+	move with inserted and deleted lines.
+	* src/gui-debug.c (gt_cmd_action): Accept an optional value for the
+	combo actions, so BorderSelector and the color selectors can be
+	driven.
+	* src/wbc-gtk-actions.c (toggle_font_attr): Base the toggle on the
+	current cell's style instead of the toolbar state, which is
+	updated on a delay.
+	* test/gui/format-toolbar.script, test/gui/format-toolbar.ref.gnumeric:
+	New test of the format toolbar buttons, including the border and
+	color selectors.
+	* test/gui/colrow-ops.script, test/gui/colrow-ops.ref.gnumeric:
+	New test of inserting and deleting rows and columns and the
+	expression adjustments that follow; check the cell and column
+	header context menus and the menu bar.
+	* test/Makefile.am (GUI_TEST_FILES): Add them.
+	* src/gui-debug.c (cb_step): Accept Type as a synonym for Press.
+	* test/gui/typing.script: Use Type.
+	* src/gui-debug.c (gt_cmd_action): New Action command for named
+	actions.  (gt_resolve): Stop treating a bare name as an action.
+	* test/gui/click-targets.script, test/gui/copy-paste-bold.script:
+	Use Action for the named actions.
+	* test/t4000-gui-scripts.pl: Check the new failure modes.
+	* src/gui-debug.c (gt_time): Take synthetic event timestamps from
+	the X server; the server ignores timestamps in its future.
+	* src/item-cursor.c (item_cursor_distance): Hit-test the selection
+	border instead of the outer bounds that have room for the
+	autofill handle, so clicking the middle of a neighbouring cell
+	reaches the grid.
+
+2026-12-02  Morten Welinder <terra@gnome.org>
+
+	* plugins/excel/xlsx-utils.c (xlsx_conventions_new): Make '^'
+	left-associative like Excel.
+	(xlsx_sheet_name_quote, xlsx_add_sheet_name,
+	xlsx_cellref_as_string, xlsx_rangeref_as_string): Quote sheet names
+	the way Excel does, doubling embedded quotes.
+	* samples/regress.gnumeric: Add POCHHAMMER regression checks.
+	* src/cell-draw.c (cell_finish_layout): Return the rendered value
+	that was laid out; render one for filler formats that have not
+	been laid out yet.
+	* src/cell.c (gnm_cell_render_value): Do not cache a NULL rendered
+	value.
+	* src/cellspan.c (cell_calc_span): Handle a NULL rendered value.
+	* src/cmd-edit.c (sv_select_cur_inputs): Treat a NULL end sheet as
+	the start sheet.
+	* src/consolidate.c (retrieve_col_tree): Do not create an inverted
+	range for single-row sources.
+	(cb_row_tree): Advance to the next row, not the next column.
+	* src/dependent.c (link_unlink_cellrange_dep): Resolve range ends
+	the same way evaluation does.
+	* src/expr-name.c (cb_name_loop_check): Do not recurse; the deep
+	walk handles name expansion.
+	(expr_name_check_for_loop): Reimplement cycle-safe on top of
+	gnm_expr_walk_deep.
+	(expr_name_set_expr): A circular definition is stored as a broken
+	reference instead.
+	(cb_expr_name_in_use): Guard a NULL expression.
+	* src/expr.c (gnm_expr_unwrap_paren): New helper.
+	(gnm_expr_get_range, gnm_expr_is_rangeref): Use it, so
+	parenthesized references count as references.
+	(gnm_expr_walk_deep): New public helper walking through named
+	expressions with protection against circular definitions.
+	(gnm_expr_contains_subtotal, gnm_expr_top_is_volatile): Use it, so
+	properties are found through names.
+	(gnm_expr_extract_ref): Treat a name without an expression as a
+	broken reference instead of dereferencing NULL.
+	* src/gnm-format.c (gnm_format_frob_slashes): Do not step past the
+	end of the locale date format when the scan runs out of characters.
+	* src/gutils.c (gnm_pango_matrix_rotate): New helper; like
+	pango_matrix_rotate, but exact at multiples of 90 degrees.
+	* src/parse-util.c (col_parse): Check for overflow before scaling
+	the accumulated column number so long names cannot wrap.
+	(parse_util_init): Make '^' left-associative for the Excel R1C1
+	conventions.
+	(r1c1_rangeref_parse): Preserve the end sheet; use the end sheet's
+	size for full-row and full-column ranges.
+	(rangeref_parse): Fall back to a plain range when the 3D reference
+	lookahead fails; check whole-column ranges against the end sheet;
+	fully initialise broken "#REF!" references.
+	(sheetname_unescape, sheetref_parse): Accept Excel's doubled quotes
+	in sheet names.
+	(wbref_parse): Stop quoted workbook names at the closing quote.
+	* src/parser.y (array_exp): Keep quoted array elements as text.
+	(build_array): Reject empty array constants like Excel does.
+	* src/print-info.c (print_load_repeat_range): Use the sheet's
+	conventions.
+	* src/rendered-value.c (calc_indent): Clamp negative indents
+	instead of wrapping around.
+	(gnm_rendered_value_remeasure): Use gnm_pango_matrix_rotate for
+	exact right angles and treat multiples of 180 degrees as pure
+	mirroring instead of dividing by (nearly) zero.
+	(gnm_rendered_value_destroy, gnm_rendered_value_get_color):
+	Tolerate NULL.
+	* src/sf-gamma.c (pochhammer): For x < 1 reflect into the positive
+	half-plane so pochhammer_small_n never sees an argument below 1;
+	a pole of gamma(x+n) becomes an infinity.
+	* src/sheet.c (cb_max_cell_width): Use the value returned by
+	cell_finish_layout; the cache may replace and free the old one.
+	(sheet_get_nominal_printarea): Normalize the range
+	for inverted corners.
+	(sheet_set_conventions): Unrender cells so displayed formula text
+	follows the conventions.
+	* src/ssconvert.c (setup_range, apply_updates): Reject broken sheet
+	references.
+	* src/sstest.c (regression_style_cmp_order): Remove; test-mstyle
+	covers this now.
+	* src/value.c (value_get_as_float): Never return non-finite values.
+	(value_new_from_string): Do not try to attach a format to empty or
+	boolean results.
+	* src/wbc-gtk-edit.c (wbcg_edit_finish): Convert parse-error byte
+	offsets to character offsets for the entry selection.
+	* src/workbook-cmd-format.c (cb_get_cell_content): Fall back to the
+	cell value when the displayed expression cannot be parsed.
+	* src/xml-sax-write.c (xml_write_filter_expr, xml_write_filter_field):
+	Do not emit filter operators that the file format cannot represent;
+	a second operand that cannot be written is dropped.
+	* test/Makefile.am: Add test-value, test-expr, test-rendered-value,
+	and test-mstyle.
+	* test/common.supp: Suppress GLib's eventfd and fontconfig's
+	configuration-parsing leaks.
+	* test/t2100-parser.pl: Add a --valgrind option.
+	* test/t2101-value.pl: Driver for test-value.  Add a --valgrind
+	option.
+	* test/t2102-expr.pl: Driver for test-expr.  Add a --valgrind
+	option.
+	* test/t2103-rendered-value.pl: Driver for test-rendered-value.
+	Add a --valgrind option.
+	* test/t2104-mstyle.pl: Driver for test-mstyle.
+	* test/test-value.c: New test program for the value API.
+	(test_from_string): Cover formats on empty and boolean values.
+	* test/test-expr.c: New test program for the expression API.
+	(main): Do not let stored configuration affect plugin loading.
+	(test_name): Cover an active name without an expression.
+	(test_walk_deep): Cover deep walking and that circular definitions
+	are refused.
+	* test/test-rendered-value.c: New test program for the rendered-value
+	API.
+	(test_null): New test for NULL rendered values.
+	(test_finish_layout): New test for that.
+	(test_alignment, test_style): Test 180-degree rotations and
+	negative indents.
+	* test/test-mstyle.c: New test program for the style API.
+	(test_hash_cmp): Include the style ordering antisymmetry check moved
+	from sstest.
+	* test/test-parser.c (test_column_overflow): New test for that.
+	(test_array_elements, test_cellrefs, test_conventions_r1c1,
+	test_conventions_xml_io, test_conventions_openoffice,
+	test_conventions_xlsx, test_defined_names, test_error_literals,
+	test_errors, test_invalid_arrays, test_legacy_conventions,
+	test_range_ctor_and_sets, test_roundtrip_arrays, test_sheet_names,
+	test_wide_sheets, test_workbook_prefix, test_3d_reference_limits):
+	Non-default conventions, sheet-name quoting, array element types,
+	error spans, wide sheets, and 3D reference limits.
+
+2026-12-01  Morten Welinder <terra@gnome.org>
+
+	* src/application.c (gnm_app_class_init, gnm_app_recalc_finish,
+	gnm_app_recalc_clear_caches): Fix signal registration and
+	emission.
+	* src/cell-draw.h (cell_draw): Fix parameter names.
+	* src/cellspan.c (cell_register_span, cell_unregister_span):
+	Handle a missing row info.
+	* src/clipboard.c (gnm_cell_copy_new): Use g_hash_table_replace.
+	* src/colrow.c (colrow_state_list_foreach): Support NULL sheet.
+	* src/commands.c (cmd_selection_format_toggle_font_style):
+	Document @style as transfer full.
+	(cmd_autofilter_set_condition): Free condition and undo on failure.
+	* src/complete-sheet.c (complete_sheet_search_iteration): Fix
+	prefix test; update current_text.
+	* src/consolidate.c (gnm_consolidate_unref): Avoid double decrement.
+	* src/criteria.c (gnm_criteria_match): Remove duplicate condition.
+	* src/dialogs/dialog-stf-main-page.c (main_page_set_encoding):
+	Reject data too large for g_convert.
+	* src/dialogs/dialog-stf.c (stf_dialog): Take a gsize length.
+	* src/dialogs/dialog-stf.h (StfDialogData, stf_dialog): Use gsize
+	for lengths.
+	* src/expr-name.c (expr_name_set_pos): Fix %s argument.
+	* src/format-template.c (sax_style_handler): Unref replaced style.
+	(gnm_auto_fmt_filter_edges): Advance before freeing.
+	* src/func.c (function_call_with_exprs): Free arguments on error.
+	* src/func-builtin.c (gnumeric_table): Drop spurious emission.
+	* src/gnm-commands-slicer.c (cmd_slicer_refresh_redo): Unref old
+	content.
+	* src/gnm-format.c (gnm_format_import): Unref invalid result.
+	* src/gnm-format.h (GnmFormatImportFlags): Give flags bit values.
+	* src/gnm-pane.c (gnm_pane_dispose): Free preedit attributes.
+	* src/gnm-plugin.c (plugin_service_function_group_read_xml,
+	plugin_service_ui_read_xml, plugin_service_solver_read_xml): Fix
+	NULL check and leaks.
+	* src/gnm-random.c (mt_setup_win32): Do not FreeLibrary a
+	GetModuleHandle handle.
+	(gnm_random_logarithmic): Reject NaN.
+	* src/gnm-so-path.c (gnm_so_path_draw_cairo): Free font
+	description.  (gnm_so_path_copy): Drop redundant parent call.
+	* src/gnm-so-polygon.c (gnm_so_polygon_copy): Drop redundant
+	parent call.
+	* src/gnumeric-conf.c (gnm_conf_set_persistence): Fix
+	documentation.
+	* src/go-data-cache-field.c (go_data_cache_field_is_base): Drop
+	debugging output.
+	* src/go-data-cache.c (go_data_cache_set_val,
+	go_data_cache_set_index): Fix value handling and NULL name.
+	* src/graph.c (gnm_go_data_vector_load_values): Free old values.
+	* src/gui-clipboard.c (text_is_single_cell, text_to_cell_region):
+	Use gsize; handle missing cell region.
+	(x_clipboard_get_cb): Use the clipboard's date conventions.
+	* src/gui-util.c (gnm_check_for_plugins_missing): Free error info.
+	* src/io-context-gtk.c (cb_hide_splash): Hide the passed widget.
+	(icg_processing_file): Trim on character boundaries.
+	* src/item-bar.c (item_bar_draw_region): Restore style context on
+	early returns.
+	* src/item-grid.c (item_grid_draw_region): Reject inverted ranges.
+	* src/mathfunc.c (pdhyper): Use ">" in the convergence test.
+	* src/mstyle.c (gnm_style_dup): Copy cached pango height.
+	(CMP_TRY_NUMBER_RAW): Fix comparison result.
+	(gnm_style_set_format): Invalidate pango attributes.
+	(gnm_style_get_pango_attrs): Fix documentation name.
+	* src/number-match.c (format_match_decimal_number_with_locale):
+	Reject empty decimal separator.
+	* src/outoflinedocs.c: Fix parameter descriptions.
+	* src/parse-util.c (wb_rel_uri): Handle missing URIs.
+	(r1c1_rangeref_parse): Consume the right character.
+	(std_expr_name_handler): Handle NULL output sheet.
+	* src/parse-util.h (GnmExprParseFlags): Fix flag value.
+	* src/parser.y (report_err): Clear the previous error.
+	(build_logical, build_not, build_exp): Handle NULL and YYERROR.
+	(build_array): Use g_slist_length.
+	(yylex): Handle missing closing quote.
+	* src/print-info.c (cb_set_pdf_option): Handle NULL error slot.
+	* src/print.c (gnm_print_sheet_objects): Fix @range documentation.
+	* src/rendered-value.c (gnm_rendered_value_remeasure): Free old
+	line info.
+	* src/search.c (check_number): Fix the epsilon window.
+	(gnm_search_replace_comment): Handle NULL comment text.
+	* src/sf-gamma.c (gnm_fact2): Mark table as initialized.
+	* src/sheet-control-gui.c (sheet_object_key_pressed): Create state
+	only when moving.
+	(scg_objects_drag_commit): Free unused title.
+	(scg_comment_display): Handle NULL text; unref markup.
+	(scg_drag_receive_spreadsheet): Unref input.
+	* src/sheet-filter.c (gnm_sheet_filter_insdel_colrow): Free range
+	without undo.
+	* src/sheet-object-cell-comment.c (comment_view_set_bounds):
+	Unref points when hidden.
+	* src/sheet-object-component.c (gnm_soc_new_view): Support
+	non-pane containers.
+	(soc_cb_save_as, soc_cb_save_as_image, gnm_soc_write_object):
+	Handle missing data and report errors.
+	* src/sheet-object-graph.c (sog_cb_save_as): Report errors.
+	(bubble_end): Detach and replace the plot.
+	* src/sheet-object-image.c (soi_cb_save_as): Report errors.
+	* src/sheet-object-widget.c (get_font): Unref settings.
+	(cb_selection_changed): Handle detached views.
+	* src/sheet-object.c (sheet_object_set_anchor_mode): Handle
+	detached objects.
+	* src/sheet.c (sheet_colrow_foreach): Reject negative first index.
+	* src/ssconvert.c (parse_property_based_options): Unref class
+	after use.
+	* src/ssgrep.c (cb_check_strings): Use the GOString text.
+	(cb_dump_results): Fix callback signature.
+	(main): Validate the pattern.
+	* src/ssindex.c (ssindex): Unref the XML output.
+	* src/sstest.c (dump_externals): Skip malformed references.
+	(rand_fractile_test): Free on early return.
+	(test_random_randnorm): Pass the standard deviation.
+	(test_recalc): Handle load failure.
+	(test_regressions): New; regression tests.
+	* src/stf-parse.c (stf_next_char): New; use it when advancing
+	over text.
+	* src/undo.c (gnm_undo_filter_set_condition_new,
+	gnm_undo_filter_set_condition_finalize): Reference the filter.
+	* src/validation.c (gnm_validation_eval): Handle empty list.
+	* src/value.c (value_release): Do not free value_zero.
+	* src/wbc-gtk-actions.c (cb_file_sendto): Free URL.
+	(hide_show_detail_real): Handle missing range.
+	(cb_file_menu): Cancel pending template timer.
+	* src/wbc-gtk-edit.c (wbcg_edit_finish): Free parse error.
+	* src/workbook-control.c (wb_control_parse_and_jump): Handle
+	missing sheet view.
+	* src/workbook-view.c (workbook_view_new_from_input): Require
+	io_context.
+	* src/xml-sax-read.c (xml_sax_sheet_start, xml_sax_sheet_name):
+	Unref replaced colors.
+	(xml_sax_cell_content): Ignore duplicate cells.
+	* src/xml-sax-write.c (gnm_xml_file_save_full): Handle gzip
+	failure.
+
+2026-09-20  Morten Welinder <terra@gnome.org>
+
+	* configure.ac: Post-release bump.

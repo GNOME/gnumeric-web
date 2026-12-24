@@ -1,0 +1,619 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<!-- MARKER: start-header -->
+<head>
+<title>Gnumeric</title>
+<link rel="stylesheet" href="/style/style.css" type="text/css" />
+<link rel="icon" type="image/png" href="/logo.png" />
+</head>
+<body>
+<div id="wrap">
+  <a href="/"><div id="header">
+    <h1 id="logo-text"><span>Gnumeric</span></h1>
+    <p id="slogan">Free, Fast, Accurate &mdash; Pick Any Three!</p>
+    <img id="logo" src="/gnumeric.png" alt="logo" class="float-right"/>
+    </div></a>
+
+  <div id="nav">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/development.html">Development</a></li>
+      <li><a href="/contact.html">Contact</a></li>
+    </ul>
+  </div>
+
+  <div id="content-wrap">
+    <!-- MARKER: start-main -->
+    <div id="fullmain">
+      <div class="generalitem">
+        <h2><span class="gnumeric-bullet"></span>Gnumeric 1.12.63 aka &quot;TBD&quot; is now available.</h2>
+        <p>The Gnumeric Team is pleased to announce the availability
+        of Gnumeric version 1.12.63.  This release requires the
+        concurrently released Goffice 0.10.63.</p>
+        <p>Noteworthy news in this release:</p>
+        <ul>
+          <li>Audit of all sheet function implementations</li>
+	  <li>Lots of new testing -- more than 80000 lines of it
+	  (across Gnumeric, Goffice, and Libgsf).  This includes, for
+	  the first time, scripted testing of the GUI parts of
+	  Gnumeric.</li>
+        </ul>
+
+        <p>Details of changes by contributor:</p>
+        <ul>
+        <li>John Cardullo
+          <ul>
+	    <li>
+	      Implement "Insert Cut Cells"  [#1].
+	    </li>
+          </ul>
+        </li>
+        <li>Morten
+          <ul>
+	    <li>
+	      Fix crash on corrupted files with components/graphs.  [<a href="https://gitlab.gnome.org/GNOME/gnumeric/issues/897">Bug 897</a>].
+	    </li>
+	    <li>
+	      Plug leaks.
+	    </li>
+	    <li>
+	      Make SORT xl compatible.  [<a href="https://gitlab.gnome.org/GNOME/gnumeric/issues/883">Bug 883</a>].
+	    </li>
+	    <li>
+	      XLSX: at least roundtrip Print_Titles.
+	    </li>
+	    <li>
+	      Fix DEC2BIN problem [<a href="https://gitlab.gnome.org/GNOME/gnumeric/issues/899">Bug 899</a>].
+	    </li>
+	    <li>
+	      Harden some idle handlers.
+	    </li>
+	    <li>
+	      Improve the look of coloured tabs.
+	    </li>
+	    <li>
+	      Implement automatic bins for frequency tool.
+	    </li>
+	    <li>
+	      Fix implicit intersection dep problem.
+	    </li>
+	    <li>
+	      Fix 3D range problems.
+	    </li>
+	    <li>
+	      Fix transposed pasting of array formula.
+	    </li>
+	    <li>
+	      Fix detection of a failed solver subprocess.
+	    </li>
+	    <li>
+	      Fix problems with solver sensitivity report.
+	    </li>
+	    <li>
+	      Fix problem with solver program linearity check.
+	    </li>
+	    <li>
+	      Fix problem with solver saving error handling.
+	    </li>
+	    <li>
+	      Fix empty-lhs or constant-rhs problem with solver.
+	    </li>
+	    <li>
+	      Fix various other solver problems.
+	    </li>
+	    <li>
+	      Fix solver tests that fail as xfail.
+	    </li>
+	    <li>
+	      Fix problems with complicated multisheet renames.
+	    </li>
+	    <li>
+	      Make workbook iteration settings and recursive dirtying
+	      GObject properties.
+	    </li>
+	    <li>
+	      Fix autofill problem with irregular quarters.
+	    </li>
+	    <li>
+	      Fix autofill overflow problem.
+	    </li>
+	    <li>
+	      Introspection fixes.
+	    </li>
+	    <li>
+	      Fix page break problems.
+	    </li>
+	    <li>
+	      Fix problem with dubious xlsx.  [<a href="https://gitlab.gnome.org/GNOME/gnumeric/issues/902">Bug 902</a>].
+	    </li>
+	    <li>
+	      Fix fixed-width stf parse problems with non-ASCII.
+	    </li>
+	    <li>
+	      Fix python-loader crash.
+	    </li>
+	    <li>
+	      Fix stf export quoting problem.
+	    </li>
+	    <li>
+	      Fix ssdiff problem with default col/row properties.
+	    </li>
+	    <li>
+	      Fix ssgrep problem in string table mode.
+	    </li>
+	    <li>
+	      Update man pages.
+	    </li>
+	    <li>
+	      Fix HEXREP problem in long double mode.
+	    </li>
+	    <li>
+	      Improve PARTITIONS speed, range, and accuracy.
+	    </li>
+	    <li>
+	      Fix R.PPOIS far-tail problem.
+	    </li>
+	    <li>
+	      Fix hang with extreme RANDBETWEEN call.
+	    </li>
+	    <li>
+	      Fix COMBINA(0,0).
+	    </li>
+	    <li>
+	      Fix hang in DIMCIRC.
+	    </li>
+	    <li>
+	      Improve OFFTRAF accuracy.
+	    </li>
+	    <li>
+	      Fix backslash-escaping for REGEXREPLACE.
+	    </li>
+	    <li>
+	      Properly allow string for TEXTBEFORE and TEXTAFTER's 6th arg.
+	    </li>
+	    <li>
+	      Fix log-case for R.DSNORM.
+	    </li>
+	    <li>
+	      Fix overflow problem with R.DST.
+	    </li>
+	    <li>
+	      Fix ods export problem with 1904 date-format sheets.
+	    </li>
+	    <li>
+	      Make ods parser not accept empty strings as zero.
+	    </li>
+	    <li>
+	      File import hardening.
+	    </li>
+	    <li>
+	      Improve handling of 'j'-format complex numbers.
+	    </li>
+	    <li>
+	      Fix printing problems.
+	    </li>
+	    <li>
+	      Return #DIV/0 for poles of certain trig functions.
+	    </li>
+	    <li>
+	      Make ISODD return error for strings.
+	    </li>
+	    <li>
+	      Fix XMATCH and XLOOKUP problem with descending data.
+	    </li>
+	    <li>
+	      Fix ACCRINT's handling of calc_method argument.
+	    </li>
+	    <li>
+	      Fix IPMT and PPMT interest handling problem.
+	    </li>
+	    <li>
+	      Return an error for SYD with out-of-bound period.
+	    </li>
+	    <li>
+	      Fix Hebrew date functions for years after 4359 CE.
+	    </li>
+	    <li>
+	      Reject nonexistent dates in the Hebrew date functions.
+	    </li>
+	    <li>
+	      Fix double-free related to undo of analysis tools.
+	    </li>
+	    <li>
+	      Fix problems with locked sheets.
+	    </li>
+	    <li>
+	      Fix cellspan sync problem.
+	    </li>
+	    <li>
+	      Fix problem with goal-seek undo.
+	    </li>
+	    <li>
+	      Fix GEOMEAN problem with failing to catch negatives.
+	    </li>
+	    <li>
+	      ODS: fix problems with validation export.
+	    </li>
+	    <li>
+	      ODS: fix problems with auto-filter import/export.
+	    </li>
+	    <li>
+	      BESSELI: prevent large allocation.
+	    </li>
+	    <li>
+	      XLSX: fix problems that might cause xl to drop spaces.
+	    </li>
+	    <li>
+	      XLSX: fix page break import/export problems.
+	    </li>
+	    <li>
+	      XLSX: improve export of conditional formats.
+	    </li>
+	    <li>
+	      Fix NEGBINOMDIST domain checks.
+	    </li>
+	    <li>
+	      Check the alpha argument in CONFIDENCE.
+	    </li>
+	    <li>
+	      Check the alpha argument in CONFIDENCE.T.
+	    </li>
+	    <li>
+	      Count directly-typed booleans in SKEWP.
+	    </li>
+	    <li>
+	      Count directly-typed booleans in KURTP.
+	    </li>
+	    <li>
+	      Fix HYPGEOMDIST domain checks.
+	    </li>
+	    <li>
+	      Reject negative x in CHIDIST.
+	    </li>
+	    <li>
+	      Fix PERCENTILE.EXC with a single data point.
+	    </li>
+	    <li>
+	      Fix QUARTILE.EXC with a single data point.
+	    </li>
+	    <li>
+	      Return an error from DATEVALUE for out-of-range input.
+	    </li>
+	    <li>
+	      Fix TIMEVALUE for out-of-range and negative serial values.
+	    </li>
+	    <li>
+	      Return an error from DAYS for invalid dates.
+	    </li>
+	    <li>
+	      Fix ADDRESS's R1C1 output for relative references.
+	    </li>
+	    <li>
+	      Check the scale argument in EXPPOWDIST.
+	    </li>
+	    <li>
+	      Truncate TTEST's tails and type arguments.
+	    </li>
+	    <li>
+	      Fix OPT_RGW's cost-of-carry argument.
+	    </li>
+	    <li>
+	      Fix OPT_TIME_SWITCH's missing final period.
+	    </li>
+	    <li>
+	      Fix OPT_BAW_AMER's cost-of-carry and volatility argument order.
+	    </li>
+	    <li>
+	      Fix BAW critical-price convergence.
+	    </li>
+	    <li>
+	      Fix OPT_SIMPLE_CHOOSER's argument list.
+	    </li>
+	    <li>
+	      Fix OPT_FRENCH's calendar and trading time arguments.
+	    </li>
+	    <li>
+	      Fix ENCODEURL of empty strings.
+	    </li>
+	    <li>
+	      Fix MIDB with a start position beyond the end.
+	    </li>
+	    <li>
+	      Fix FINDB with an empty search string.
+	    </li>
+	    <li>
+	      Fix RATE with a zero guess.
+	    </li>
+	    <li>
+	      Fix CONVERT's pond, eV, and flb factors.
+	    </li>
+	    <li>
+	      Check discount and redemption in PRICEDISC.
+	    </li>
+	    <li>
+	      Check rate and period in AMORLINC and AMORDEGRC.
+	    </li>
+	    <li>
+	      Fix DURATION/MDURATION domain checks and MDURATION's coupon convention.
+	    </li>
+	    <li>
+	      Check the arguments in INTRATE, RECEIVED, PRICEMAT, and DISC.
+	    </li>
+	    <li>
+	      Fix PERIODOGRAM's interpolation buffer overflow and leaks.
+	    </li>
+	    <li>
+	      Fix INTERPOLATION with the averaging methods and ignored target cells.
+	    </li>
+	    <li>
+	      Return a proper error from PERIODOGRAM for an invalid interpolation method.
+	    </li>
+	    <li>
+	      Keep PERIODOGRAM's interpolation count within bounds.
+	    </li>
+	    <li>
+	      Fix PERIODOGRAM's Bartlett and Welch window factors.
+	    </li>
+	    <li>
+	      Fix VDB's unbounded loop for huge period ranges.
+	    </li>
+	    <li>
+	      Reject settlement == maturity in ODDLYIELD.
+	    </li>
+	    <li>
+	      Make UNIQUE compare entire rows and columns.
+	    </li>
+	    <li>
+	      Fix OFFSET's bounds checking.
+	    </li>
+	    <li>
+	      Fix TEXTBEFORE/TEXTAFTER with extreme instance numbers.
+	    </li>
+	    <li>
+	      Fix HEX2BIN and HEX2OCT to accept all 10-digit hexadecimal input.
+	    </li>
+	    <li>
+	      Reject out-of-field values in the BIN/OCT/HEX converters.
+	    </li>
+	    <li>
+	      Fix EUROCONVERT's triangulation and default rounding.
+	    </li>
+	    <li>
+	      Check par in YIELD.
+	    </li>
+	    <li>
+	      Check the issue/first_interest order in ACCRINT.
+	    </li>
+	    <li>
+	      Check the issue/maturity dates in ACCRINTM.
+	    </li>
+	    <li>
+	      Check the field names in database criteria ranges.
+	    </li>
+	    <li>
+	      Fix silent overflow in BASE.
+	    </li>
+	    <li>
+	      Fix HDATE_MONTH to number months from Nisan.
+	    </li>
+	    <li>
+	      Reject out-of-range years in the HDATE functions.
+	    </li>
+	    <li>
+	      Reject Hebrew years past the letter notation in HDATE_HEB and DATE2HDATE_HEB.
+	    </li>
+	    <li>
+	      Fix UNIQUE crash on 3D ranges.
+	    </li>
+	    <li>
+	      Fix SUMIF-family crash on 3D ranges.
+	    </li>
+	    <li>
+	      Avoid creating cells when evaluating DCOUNT and DCOUNTA.
+	    </li>
+	    <li>
+	      Reject negative numbers in BASE.
+	    </li>
+	    <li>
+	      Show more sheet tabs at the same time.
+	    </li>
+	    <li>
+	      Make the tabs scrollable with scroll wheel.
+	    </li>
+	    <li>
+	      Fix spurious sheet move when using tab scrolling.  [<a href="https://gitlab.gnome.org/GNOME/gnumeric/issues/785">Bug 785</a>].
+	    </li>
+	    <li>
+	      Fix gui problems with creating names.  [<a href="https://gitlab.gnome.org/GNOME/gnumeric/issues/908">Bug 908</a>].
+	    </li>
+	    <li>
+	      Improve testing.
+	    </li>
+	    <li>
+	      Fix POCHHAMMER problems with negative arguments.
+	    </li>
+	    <li>
+	      Fix gnumeric.xsd problem with determinism.
+	    </li>
+	    <li>
+	      Internally map "Sans" to "Liberation Sans" for predictability.
+	    </li>
+	    <li>
+	      Make "Insert Function Below" do just what it says.
+	    </li>
+          </ul>
+        </li>
+        <li>B.S.
+          <ul>
+	    <li>
+	      TEXT speedup.
+	    </li>
+          </ul>
+        </li>
+        </ul>
+      </div>
+      <div class="generalitem">
+        <h2><span class="gnumeric-bullet"></span>goffice 0.10.63 aka &quot;TBD&quot; is now available.</h2>
+        <p>The Gnumeric Team is pleased to announce the availability
+        of goffice version 0.10.63.  This is a bugfix release with
+        lots and lots of new testing.</p>
+
+        <p>Details of changes by contributor:</p>
+        <ul>
+        <li>B.S.
+          <ul>
+	    <li>
+	      Denormal fixes for strtodD.
+	    </li>
+	    <li>
+	      Speed up plain number formatting in GOFormat.
+	    </li>
+          </ul>
+        </li>
+        <li>Danh Doan
+          <ul>
+	    <li>
+	      Switch from intltool to gettext.
+	    </li>
+          </ul>
+        </li>
+        <li>Jeroen Diederen
+          <ul>
+	    <li>
+	      Portability fixes [<a href="https://gitlab.gnome.org/GNOME/goffice/issues/80">Bug 80</a>].
+	    </li>
+          </ul>
+        </li>
+        <li>Morten
+          <ul>
+	    <li>
+	      Decimal64 fixes.
+	    </li>
+	    <li>
+	      Switch to using C23's D modifier for printf as in "%Dg".
+	    </li>
+	    <li>
+	      Possibly fix for macos crash.  [<a href="https://gitlab.gnome.org/GNOME/gnumeric/issues/813">Bug 813</a>].
+	    </li>
+	    <li>
+	      Fix blurry graph issue (in spe).  [<a href="https://gitlab.gnome.org/GNOME/gnumeric/issues/775">Bug 775</a>].
+	    </li>
+	    <li>
+	      Fix compiler warnings.
+	    </li>
+	    <li>
+	      Colour selector improvements.
+	    </li>
+	    <li>
+	      Fix GORotationSel's derivation.
+	    </li>
+	    <li>
+	      Fix 3d axes being drawn multiple times.
+	    </li>
+	    <li>
+	      Introspection fixes.
+	    </li>
+	    <li>
+	      Fix empty-legend graph problem.
+	    </li>
+	    <li>
+	      Better graph tooltips.  [<a href="https://gitlab.gnome.org/GNOME/gnumeric/issues/851">Bug 851</a>].
+	    </li>
+	    <li>
+	      Plug GOErrorInfo leaks.
+	    </li>
+	    <li>
+	      Lots of canvas fixes.
+	    </li>
+	    <li>
+	      Canvas test suite.
+	    </li>
+	    <li>
+	      Improved math test suite.
+	    </li>
+	    <li>
+	      Improved util test suite.
+	    </li>
+	    <li>
+	      Graph test suite.
+	    </li>
+	    <li>
+	      Fix crash when duplicating an empty colour map.
+	    </li>
+	    <li>
+	      Fix graph equation crash on a leading `}`.
+	    </li>
+	    <li>
+	      Fix abort with ODF spline on radar/polar plots.
+	    </li>
+	    <li>
+	      Fix bubble-plot legend cardinality underflow.
+	    </li>
+	    <li>
+	      Fix per-point data labels: only first override used.
+	    </li>
+	    <li>
+	      Fix data-label super/subscript, background, outline, position.
+	    </li>
+	    <li>
+	      Fix series and grid rendering with inverted axes.
+	    </li>
+	    <li>
+	      Fix radar/polar stripes, spokes, and error bars.
+	    </li>
+	    <li>
+	      Fix 3D charts: radar→XYZ drawn as 2D; axis-map corruption.
+	    </li>
+	    <li>
+	      Fix plots added after an axis deletion being left without axes.
+	    </li>
+	    <li>
+	      Fix log-axis tick overcount; single-value date axes.
+	    </li>
+	    <li>
+	      Fix axis editors: metrics unit, cross-at, 3D selection.
+	    </li>
+	    <li>
+	      Fix colour maps: stop colour, wrap over-read, single-stop fill.
+	    </li>
+	    <li>
+	      Fix colour scales: empty axes, NULL tick labels, overlap.
+	    </li>
+	    <li>
+	      Fix themes: default style, series-line role, palettes, saving.
+	    </li>
+	    <li>
+	      Fix radar-area and XY line/fill defaults lost on reload.
+	    </li>
+	    <li>
+	      Fix chart auto placement with row spans (overlap).
+	    </li>
+	    <li>
+	      Fix chart-type selector thumbnails; guru reordering.
+	    </li>
+	    <li>
+	      Fix object drag jumping on the first move.
+	    </li>
+	    <li>
+	      Plug many graph leaks; deprecate leaky gog_object add helpers.
+	    </li>
+          </ul>
+        </li>
+        </ul>
+      </div>
+      <div class="generalitem">
+        <h2><span class="gnumeric-bullet"></span>Availability</h2>
+        <blockquote>
+          <p><a href="https://ftp.gnome.org/pub/GNOME/sources/gnumeric/1.12/">https://ftp.gnome.org/pub/GNOME/sources/gnumeric/1.12/</a></p>
+          <p><a href="https://ftp.gnome.org/pub/GNOME/sources/goffice/0.10/">https://ftp.gnome.org/pub/GNOME/sources/goffice/0.10/</a></p>
+        </blockquote>
+      </div>
+    </div>
+    <!-- MARKER: end-main -->
+    <!-- MARKER: start-sidebar -->
+    <!-- MARKER: end-sidebar -->
+  </div>
+</div>
+</body>
+</html>
