@@ -37,9 +37,21 @@
 	  <li>Lots of new testing -- more than 80000 lines of it
 	  (across Gnumeric, Goffice, and Libgsf).  This includes, for
 	  the first time, scripted testing of the GUI parts of
-	  Gnumeric.</li>
+	    Gnumeric.</li>
+	  <li>Audit all importers.</li>
         </ul>
-
+	<p>A lot of this is LLM generated under careful human
+	  direction.  And that human direction is absolutely necessary
+	  at this point.  As an example, for the GUI testing the LLM was
+	  entirely too fond of inserting sleep statements to work around
+	  the fact that the drawing happens asynchronously.  It may work
+	  in the moment, but it will fail on a slower machine such as
+	  one that runs the program under Valgrind.  The proper fix here
+	  is to explicitly wait for the relevant drawing to happen.</p>
+	<p>LLMs were also used in figuring out several Really Weird Bugs
+	  that were not showing up for me.  For example
+	  <a href="https://gitlab.gnome.org/GNOME/gnumeric/issues/785">#785</a>
+	  which turned out to really be a Gtk bug.</p>
         <p>Details of changes by contributor:</p>
         <ul>
         <li>John Cardullo
